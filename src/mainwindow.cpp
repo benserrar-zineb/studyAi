@@ -421,11 +421,10 @@ void MainWindow::openHistory() {
     hw->setAttribute(Qt::WA_DeleteOnClose);
     connect(hw, &HistoryWidget::restoreRequested, this,
             [this](const QString& featureLabel, const QString& result) {
-
+                FeatureType ft = FeatureType::Resume;
                 for (int i = (int)FeatureType::Resume; i <= (int)FeatureType::ConceptTree; ++i) {
                     if (featureName((FeatureType)i) == featureLabel) { ft = (FeatureType)i; break; }
                 }
-
                 onResponseReady(ft, result);
             });
     hw->show();
@@ -464,7 +463,7 @@ void MainWindow::exportCurrentPdf() {
     if (filePath.isEmpty()) return;
     if (!filePath.endsWith(".pdf")) filePath+=".pdf";
 
-    // ── Arbre des concepts : capturer uniquement le TreeCanvas ──
+
     if (m_lastFeature == FeatureType::ConceptTree && m_pages->count() > 1) {
         QWidget* resultPage = m_pages->widget(1);
         TreeViewer* tv = resultPage->findChild<TreeViewer*>();
